@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>上海ソリティア</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="description" content="ブラウザで遊べる上海ソリティア（マージャンソリティア）。iPhoneでもMacでも快適。">
+
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon-180.png">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="上海">
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1d24" media="(prefers-color-scheme: dark)">
+
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="title">上海</div>
+  <div class="status">
+    <span class="status-item" id="remaining" title="残り牌数">144</span>
+    <span class="status-sep">·</span>
+    <span class="status-item" id="timer" title="経過時間">00:00</span>
+    <span class="status-sep">·</span>
+    <span class="status-item" id="best" title="ベストタイム">--:--</span>
+  </div>
+  <button class="icon-btn" id="btn-theme" title="テーマ切替" aria-label="テーマ切替">
+    <span class="theme-icon-light">☀</span><span class="theme-icon-dark">☾</span>
+  </button>
+</header>
+
+<main class="board-wrap">
+  <div class="board-stage" id="board-stage">
+    <div class="board" id="board" aria-label="盤面"></div>
+  </div>
+</main>
+
+<footer class="toolbar">
+  <select class="select" id="layout-select" aria-label="レイアウト">
+    <option value="turtle">亀</option>
+    <option value="pyramid">ピラミッド</option>
+    <option value="bridge">橋</option>
+  </select>
+  <button class="btn" id="btn-new" title="新規ゲーム">新規</button>
+  <button class="btn" id="btn-hint" title="ヒント">ヒント</button>
+  <button class="btn" id="btn-undo" title="アンドゥ">戻る</button>
+  <button class="btn" id="btn-shuffle" title="シャッフル">混ぜる</button>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card">
+    <div class="modal-title" id="modal-title">クリア！</div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-actions">
+      <button class="btn primary" id="modal-new">もう一度</button>
+      <button class="btn" id="modal-close">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
